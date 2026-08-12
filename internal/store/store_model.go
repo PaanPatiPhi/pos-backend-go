@@ -1,4 +1,4 @@
-package model
+package store
 
 import "github.com/google/uuid"
 

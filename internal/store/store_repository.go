@@ -1,12 +1,11 @@
-package repository
+package store
 
 import (
 	"pos-backend-go/internal/database"
-	"pos-backend-go/internal/dto"
 )
 
-func GetAllStores() ([]dto.StoreResponse, error) {
-	var stores []dto.StoreResponse
+func GetAllStores() ([]StoreResponse, error) {
+	var stores []StoreResponse
 	query := "SELECT * FROM stores"
 	err := database.DB.Select(&stores, query)
 	if err != nil {
@@ -16,27 +15,27 @@ func GetAllStores() ([]dto.StoreResponse, error) {
 	return stores, nil
 }
 
-func GetStoreByID(id string) (dto.StoreResponse, error) {
-	var store dto.StoreResponse
+func GetStoreByID(id string) (StoreResponse, error) {
+	var store StoreResponse
 	query := "SELECT * FROM stores WHERE id = $1"
 	err := database.DB.Get(&store, query, id)
 	if err != nil {
-		return dto.StoreResponse{}, err
+		return StoreResponse{}, err
 	}
 	return store, nil
 }
 
-func CreateStore(store dto.CreateStoreRequest) (dto.StoreResponse, error) {
-	var storeResponse dto.StoreResponse
+func CreateStore(store CreateStoreRequest) (StoreResponse, error) {
+	var storeResponse StoreResponse
 	query := "INSERT INTO stores (name, business_type) VALUES ($1, $2) RETURNING *"
 	err := database.DB.Get(&storeResponse, query, store.Name, store.BusinessType)
 	if err != nil {
-		return dto.StoreResponse{}, err
+		return StoreResponse{}, err
 	}
 	return storeResponse, nil
 }
 
-func UpdateStore(id string, store dto.CreateStoreRequest) error {
+func UpdateStore(id string, store CreateStoreRequest) error {
 	if id == "" {
 		return nil
 	}

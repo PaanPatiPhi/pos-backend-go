@@ -1,14 +1,11 @@
-package handler
+package store
 
 import (
-	"pos-backend-go/internal/dto"
-	"pos-backend-go/internal/repository"
-
 	"github.com/gin-gonic/gin"
 )
 
-func GetAllStores(c *gin.Context) {
-	store, err := repository.GetAllStores()
+func GetAllStoresHandler(c *gin.Context) {
+	store, err := GetAllStores()
 	if err != nil {
 		c.JSON(500, gin.H{"error": err.Error()})
 		return
@@ -16,9 +13,9 @@ func GetAllStores(c *gin.Context) {
 	c.JSON(200, store)
 }
 
-func GetStoreByID(c *gin.Context) {
+func GetStoreByIDHandler(c *gin.Context) {
 	id := c.Param("id")
-	store, err := repository.GetStoreByID(id)
+	store, err := GetStoreByID(id)
 	if err != nil {
 		c.JSON(500, gin.H{"error": err.Error()})
 		return
@@ -27,12 +24,12 @@ func GetStoreByID(c *gin.Context) {
 }
 
 func CreateStoreHandler(c *gin.Context) {
-	var store dto.CreateStoreRequest
+	var store CreateStoreRequest
 	if err := c.ShouldBindJSON(&store); err != nil {
 		c.JSON(400, gin.H{"error": err.Error()})
 		return
 	}
-	storeResponse, err := repository.CreateStore(store)
+	storeResponse, err := CreateStore(store)
 	if err != nil {
 		c.JSON(500, gin.H{"error": err.Error()})
 		return
@@ -42,12 +39,12 @@ func CreateStoreHandler(c *gin.Context) {
 
 func UpdateStoreHandler(c *gin.Context) {
 	id := c.Param("id")
-	var store dto.CreateStoreRequest
+	var store CreateStoreRequest
 	if err := c.ShouldBindJSON(&store); err != nil {
 		c.JSON(400, gin.H{"error": err.Error()})
 		return
 	}
-	err := repository.UpdateStore(id, store)
+	err := UpdateStore(id, store)
 	if err != nil {
 		c.JSON(500, gin.H{"error": err.Error()})
 		return
